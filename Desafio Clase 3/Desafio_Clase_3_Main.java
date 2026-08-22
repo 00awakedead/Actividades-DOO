@@ -1,4 +1,4 @@
-public class Main {
+public class Desafio_Clase_3_Main {
 
     public static void main(String[] args) {
 
