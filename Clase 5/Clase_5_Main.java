@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class Main {
+public class Clase_5_Main {
 
     public static void main(String[] args) {
         //recibir datos user

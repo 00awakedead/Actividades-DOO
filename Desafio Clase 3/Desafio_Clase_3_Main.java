@@ -4,9 +4,9 @@ public class Desafio_Clase_3_Main {
 
         System.out.println("--- BIENVENIDO AL SISTEMA DE RESERVAS TECH STORE ---");
 
-        Reserva ipad = new Reserva("Apple Ipad Air 13", 1000000, 23);
+        Reserva_Desafio_Clase_3 ipad = new Reserva_Desafio_Clase_3("Apple Ipad Air 13", 1000000, 23);
 
-        Reserva mousePad = new Reserva("MousePad Gamer Speed Primal GX", 6990, 14);
+        Reserva_Desafio_Clase_3 mousePad = new Reserva_Desafio_Clase_3("MousePad Gamer Speed Primal GX", 6990, 14);
 
         ipad.mostrarInformacion();
         mousePad.mostrarInformacion();

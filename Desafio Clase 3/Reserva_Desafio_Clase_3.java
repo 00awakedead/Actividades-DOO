@@ -1,9 +1,9 @@
-public class Reserva {
+public class Reserva_Desafio_Clase_3 {
     private String producto;
     private double precio;
     private int cantidadDisponible;
 
-    public Reserva(String producto, double precio, int cantidadDisponible){
+    public Reserva_Desafio_Clase_3(String producto, double precio, int cantidadDisponible){
         this.producto = producto;
         this.precio = precio;
         this.cantidadDisponible = cantidadDisponible;
