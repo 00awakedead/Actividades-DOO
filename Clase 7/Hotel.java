@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Hotel implements GestionReservas{
+public class Hotel implements GestionReservas {
 
     private String nombre;
     private String ciudad;
@@ -13,17 +13,17 @@ public class Hotel implements GestionReservas{
     }
 
     @Override
-    public void agregarReserva(Reserva reserva)throws ReservaException {
-        if(buscarPorCodigo(reserva.getCodigo())!=null){
-            throw new ReservaException("Error ya existe una reserva.");
+    public void agregarReserva(Reserva reserva) throws ReservaException {
+        if (buscarPorCodigo(reserva.getCodigo()) != null) {
+            throw new ReservaException("Error: ya existe una reserva con ese código.");
         }
         reservas.add(reserva);
     }
 
     @Override
-    public Reserva buscarPorCodigo(String codigo){
-        for(Reserva reserva : reservas){
-            if (reserva.getCodigo().equalsIgnoreCase(codigo)){
+    public Reserva buscarPorCodigo(String codigo) {
+        for (Reserva reserva : reservas) {
+            if (reserva.getCodigo().equalsIgnoreCase(codigo)) {
                 return reserva;
             }
         }
@@ -31,30 +31,30 @@ public class Hotel implements GestionReservas{
     }
 
     @Override
-    public ArrayList<Reserva> obtenerReservas(){
+    public ArrayList<Reserva> obtenerReservas() {
         return reservas;
     }
 
-    public void listarReservas(){
-        if(reservas.isEmpty()){
-            System.out.printf("No hay reservas registradas.");
+    public void listarReservas() {
+        if (reservas.isEmpty()) {
+            System.out.println("No hay reservas registradas.");
+            return;
+        }
+        for (Reserva reserva : reservas) {
+            System.out.println(reserva.obtenerDetalle());
         }
     }
-    for(Reserva reserva : reservas){
-        System.out.println(reserva.obtenerDetalle());
-    }
 
-    //Calcular total de los ingresos de todas las reservas Polimorfismo
-    public int calcularIngresos(){
+    // Calcular total de los ingresos de todas las reservas (Polimorfismo)
+    public int calcularIngresos() {
         int total = 0;
-        //cada reserva calcula su total egun su propia clase
-        for(Reserva reserva : reservas){
-            total += reserva.CalcularTotal()
+        for (Reserva reserva : reservas) {
+            total += reserva.CalcularTotal(); // <-- Faltaba el punto y coma aquí
         }
         return total;
     }
 
-    public void mostrarResumen(){
+    public void mostrarResumen() {
         System.out.println("Hotel: " + nombre);
         System.out.println("Ciudad: " + ciudad);
         System.out.println("Reservas registradas: " + reservas.size());
